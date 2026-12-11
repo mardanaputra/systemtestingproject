@@ -93,7 +93,7 @@ const terminal = { charge: vi.fn()
   .mockRejectedValueOnce(new Error("TIMEOUT"))
   .mockResolvedValue({ status: "approved", authCode: "A1" }) };
 await runCardCheckout({ totalCents: 500, terminal, sleep: async () => {} });
-expect(terminal.charge).toHaveBeenCalledTimes(2);        // behavior
+expect(terminal.charge).toHaveBeenCalledTimes(2);
 expect(terminal.charge).toHaveBeenCalledWith(500, expect.objectContaining({
   idempotencyKey: expect.any(String),
 }));
